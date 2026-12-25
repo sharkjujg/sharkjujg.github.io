@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data: https://i.ytimg.com https://img.youtube.com; connect-src 'self' https://pinterittejeden-gif.github.io; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<meta name="color-scheme" content="dark">
+<title>Demon Gacha Trade Values and Grading</title>
+<meta name="description" content="Trade values for every Extreme Demon Gacha card at every grade, and a planner that finds your best next grading.">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="#values">Demon Gacha Values</a>
+    <nav aria-label="Main"><a href="#values" data-tab="values">Trade values</a><a href="#grading" data-tab="grading">Grading</a></nav>
+  </div>
+</header>
+
+<main id="main" class="wrap" tabindex="-1">
+  <section id="tab-values" aria-labelledby="valuesTitle">
+    <h1 id="valuesTitle">Trade values</h1>
+    <p class="lede">What each card is worth in a trade, at any grade. 1.00 is the rank 25 card. These are estimates, so use them as a guide.</p>
+
+    <fieldset class="grades"><legend>Show values for</legend><div id="gradePick" class="grade-pick"></div></fieldset>
+
+    <div class="tools">
+      <label class="grow"><span class="sr">Search by name or rank</span><input id="q" type="search" placeholder="Search by name or rank" autocomplete="off"></label>
+      <label><span class="sr">Tier</span><select id="tier"><option value="">All tiers</option></select></label>
+      <label><span class="sr">Sort by</span><select id="sort">
+        <option value="rank">Rank</option><option value="value">Highest value</option><option value="holo">Highest holo value</option><option value="demand">Highest demand</option><option value="name">Name</option>
+      </select></label>
+    </div>
+    <p id="listInfo" class="muted" role="status">Loading values…</p>
+    <div class="table-box">
+      <table id="list" hidden>
+        <thead><tr><th scope="col" class="num">#</th><th scope="col">Card</th><th scope="col" class="wide">Tier</th><th scope="col" class="wide">Demand</th><th scope="col" class="num" id="valueHead">Value</th><th scope="col" class="num" id="holoHead">Holo</th></tr></thead>
+        <tbody></tbody>
+      </table>
+    </div>
+    <p class="center"><button id="more" type="button" hidden>Show more</button></p>
+
+    <details class="about" id="about">
+      <summary>How grade values work</summary>
+      <p>Plain and holo values come from the community list. Grade values are calculated from the game's own odds and multipliers.</p>
+      <p>To grade a card you also burn cards worth the same points. A grade's price is fair when the average result is worth exactly what you put in:</p>
+      <p class="formula">graded value = plain value × grade multiplier × adjustment</p>
+      <p>The adjustment is usually 0.7 to 1. It is lower for cards worth a lot more in trades than in points, because grading those is cheap for what you get. That is also why a low grade is often worth less than an ungraded card: it can't be graded again.</p>
+      <div class="table-box"><table id="odds"><thead><tr><th scope="col">Grade</th><th scope="col" class="num">Chance</th><th scope="col" class="num">Multiplier</th><th scope="col" class="num">Apex multiplier</th></tr></thead><tbody></tbody></table></div>
+      <p class="muted">Collectors may pay extra for a grade 10. That isn't included, because there are no sales to measure it from.</p>
+    </details>
+  </section>
+
+  <section id="tab-grading" aria-labelledby="gradingTitle" hidden>
+    <h1 id="gradingTitle">Grading planner</h1>
+    <p class="lede">Import your cards to see what to grade and what to burn next for the most points.</p>
+
+    <div id="drop" class="drop">
+      <div>
+        <h2>Import your cards</h2>
+        <ol>
+          <li>On <a href="https://demongacha.com/#/settings" target="_blank" rel="noopener">demongacha.com</a>, open Settings and press <b>Download my data</b>.</li>
+          <li>Choose that file here, or drop it on this box.</li>
+        </ol>
+        <p class="muted">The file is read on your device and never uploaded. Only your cards are kept, in this browser.</p>
+      </div>
+      <div class="drop-act"><label class="btn main" for="file">Choose file</label><input id="file" type="file" accept=".json,application/json" class="sr"></div>
+    </div>
+    <p id="importMsg" role="status"></p>
+    <div id="planner" hidden></div>
+  </section>
+</main>
+
+<dialog id="card" aria-labelledby="cardTitle"></dialog>
+
+<footer class="wrap">
+  <p>Plain values, holo values and demand: <a href="https://pinterittejeden-gif.github.io/EDG-value-list/" target="_blank" rel="noopener">the community value list</a><span id="updated"></span>. Unofficial. Not affiliated with Extreme Demon Gacha, AREDL, RobTop Games or Geometry Dash.</p>
+</footer>
+
+<script src="solver.js"></script>
+<script src="store.js"></script>
+<script src="values.js"></script>
+<script src="import.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
