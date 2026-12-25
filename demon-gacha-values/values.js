@@ -44,8 +44,8 @@
   }
 
   // How people feel about a grade, on top of the maths. Buyers overpay for top grades, above all a 10, and avoid a 1.
-  // A judgement, not a measurement: sized so a 10 sells for a bit under 2x a 9, as is common for modern graded cards.
-  const FEELING = { 1: -0.12, 7: 0.05, 8: 0.12, 9: 0.25, 10: 0.6 };
+  // A judgement, not a measurement: sized so a 10 sells for about 1.7x a 9, as is common for modern graded cards.
+  const FEELING = { 1: -0.12, 7: 0.05, 8: 0.12, 9: 0.25, 10: 0.45 };
   // It is stronger for cards people want: 0.6x at demand 1, as listed at demand 5, 1.5x at demand 10.
   function feeling(card, holo, grade) {
     const demand = Number((holo ? card.holoDemand : null) ?? card.demand ?? 5);
