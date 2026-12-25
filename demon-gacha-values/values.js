@@ -43,15 +43,30 @@
     return Math.min(1, (1 + burn / base) / averageMult(card.tier === 'Apex'));
   }
 
+  // How people feel about a grade, on top of the maths. Buyers overpay for top grades, above all a 10, and avoid a 1.
+  // A judgement, not a measurement: sized so a 10 sells for a bit under 2x a 9, as is common for modern graded cards.
+  const FEELING = { 1: -0.12, 7: 0.05, 8: 0.12, 9: 0.25, 10: 0.6 };
+  // It is stronger for cards people want: 0.6x at demand 1, as listed at demand 5, 1.5x at demand 10.
+  function feeling(card, holo, grade) {
+    const demand = Number((holo ? card.holoDemand : null) ?? card.demand ?? 5);
+    return 1 + (FEELING[grade] ?? 0) * (0.5 + Math.min(10, Math.max(0, demand)) / 10);
+  }
+
   function pricer(cards, anchors) {
     const fuel = burnPrice(cards, anchors);
+    // The maths alone: grading breaks even on average.
+    const fair = (card, holo = false, grade = null) => {
+      const base = ungraded(card, holo, anchors);
+      if (base == null || !grade) return base;
+      if (!(card.officialValue > 0)) return null; // cards without points can't be graded
+      return base * gradeMult(grade, card.tier === 'Apex') * gradeFactor(card, holo, base, fuel);
+    };
     return {
       fuel,
+      fair,
       value(card, holo = false, grade = null) {
-        const base = ungraded(card, holo, anchors);
-        if (base == null || !grade) return base;
-        if (!(card.officialValue > 0)) return null; // cards without points can't be graded
-        return base * gradeMult(grade, card.tier === 'Apex') * gradeFactor(card, holo, base, fuel);
+        const v = fair(card, holo, grade);
+        return v == null || !grade ? v : v * feeling(card, holo, grade);
       },
       factor: (card, holo = false) => gradeFactor(card, holo, ungraded(card, holo, anchors), fuel),
     };
@@ -59,7 +74,7 @@
 
   const format = (v) => (v == null || !Number.isFinite(v) ? '–' : v >= 100 ? v.toFixed(1) : v >= 1 ? v.toFixed(2) : v >= 0.1 ? v.toFixed(3) : v.toFixed(4));
 
-  const api = { curve, ungraded, burnPrice, pricer, averageMult, format };
+  const api = { curve, ungraded, burnPrice, pricer, averageMult, format, feeling, FEELING };
   if (typeof module !== 'undefined' && module.exports) module.exports = api;
   else root.Values = api;
 })(globalThis);

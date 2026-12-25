@@ -13,19 +13,32 @@ test('grading breaks even on average wherever grading is worth doing', () => {
   let checked = 0;
   for (const c of cards) for (const holo of [false, true]) {
     if (p.factor(c, holo) >= 1) continue;
-    const avg = S.PROB.reduce((t, q, i) => t + q * p.value(c, holo, i + 1), 0);
+    const avg = S.PROB.reduce((t, q, i) => t + q * p.fair(c, holo, i + 1), 0);
     const cost = p.value(c, holo) + c.officialValue * (holo ? 3 : 1) * p.fuel;
     assert.ok(Math.abs(avg / cost - 1) < 1e-9);
     checked++;
   }
   assert.ok(checked > 1000);
 });
-test('higher grades are always worth more, and never more than their points multiplier', () => {
+test('higher grades are always worth more, and the maths never beats the points multiplier', () => {
   for (const c of cards) for (let g = 1; g <= 10; g++) {
-    const v = p.value(c, false, g);
-    assert.ok(g === 1 || v > p.value(c, false, g - 1));
-    assert.ok(v <= p.value(c) * S.gradeMult(g, c.tier === 'Apex') + 1e-9);
+    assert.ok(g === 1 || p.value(c, false, g) > p.value(c, false, g - 1));
+    assert.ok(p.fair(c, false, g) <= p.value(c) * S.gradeMult(g, c.tier === 'Apex') + 1e-9);
   }
+});
+test('feeling lifts 7 to 10, most of all 10, lowers 1, and grows with demand', () => {
+  const c = cards[24];
+  const lift = (g, demand) => { const k = { ...c, demand }; return p.value(k, false, g) / p.fair(k, false, g); };
+  assert.ok(lift(1, 5) < 1 && lift(1, 9) < lift(1, 1));
+  for (const g of [2, 3, 4, 5, 6]) assert.equal(lift(g, 9), 1);
+  for (const d of [1, 5, 10]) for (const g of [8, 9, 10]) assert.ok(lift(g, d) > lift(g - 1, d) && lift(7, d) > 1);
+  assert.ok(lift(10, 9) > lift(10, 5) && lift(10, 5) > lift(10, 1));
+  const ratio = p.value({ ...c, demand: 5 }, false, 10) / p.value({ ...c, demand: 5 }, false, 9);
+  assert.ok(ratio > 1.5 && ratio < 2, `10 against 9: ${ratio}`);
+});
+test('Apex gets half the bonus, every other tier the full one', () => {
+  assert.equal(S.gradeMult(10, true), 5.5);
+  assert.equal(S.gradeMult(10, false), 10);
 });
 test('hand-set values win, holo is x3 unless set, cards without points have no graded value', () => {
   assert.equal(p.value({ rank: 9, valueOverride: 2 }), 2);

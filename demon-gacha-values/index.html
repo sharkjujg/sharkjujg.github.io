@@ -9,7 +9,7 @@
 <title>Demon Gacha Trade Values and Grading</title>
 <meta name="description" content="Trade values for every Extreme Demon Gacha card at every grade, and a planner that finds your best next grading.">
 <link rel="icon" href="icon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="styles.css">
+<link rel="stylesheet" href="styles.css?v=2">
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -45,12 +45,12 @@
 
     <details class="about" id="about">
       <summary>How grade values work</summary>
-      <p>Plain and holo values come from the community list. Grade values are calculated from the game's own odds and multipliers.</p>
-      <p>To grade a card you also burn cards worth the same points. A grade's price is fair when the average result is worth exactly what you put in:</p>
-      <p class="formula">graded value = plain value × grade multiplier × adjustment</p>
+      <p>Plain and holo values come from the community list. Grade values start from the game's own odds and multipliers, then allow for how people react to a grade.</p>
+      <p>To grade a card you also burn cards worth the same points. The adjustment makes the average result worth exactly what you put in. Feeling then raises 7, 8, 9 and most of all 10, and lowers 1.</p>
+      <p class="formula">graded value = plain value × grade multiplier × adjustment × feeling</p>
       <p>The adjustment is usually 0.7 to 1. It is lower for cards worth a lot more in trades than in points, because grading those is cheap for what you get. That is also why a low grade is often worth less than an ungraded card: it can't be graded again.</p>
-      <div class="table-box"><table id="odds"><thead><tr><th scope="col">Grade</th><th scope="col" class="num">Chance</th><th scope="col" class="num">Multiplier</th><th scope="col" class="num">Apex multiplier</th></tr></thead><tbody></tbody></table></div>
-      <p class="muted">Collectors may pay extra for a grade 10. That isn't included, because there are no sales to measure it from.</p>
+      <div class="table-box"><table id="odds"><thead><tr><th scope="col">Grade</th><th scope="col" class="num">Chance</th><th scope="col" class="num">Multiplier</th><th scope="col" class="num">Apex multiplier</th><th scope="col" class="num">Feeling</th></tr></thead><tbody></tbody></table></div>
+      <p class="muted">The feeling column is for a card with 5/10 demand. It is stronger for cards people want and weaker for cards nobody asks for. Buyers of real graded cards also overpay for a perfect 10 and avoid the lowest grade, but these sizes are a judgement, not measured from sales in this game.</p>
     </details>
   </section>
 
@@ -80,10 +80,10 @@
   <p>Plain values, holo values and demand: <a href="https://pinterittejeden-gif.github.io/EDG-value-list/" target="_blank" rel="noopener">the community value list</a><span id="updated"></span>. Unofficial. Not affiliated with Extreme Demon Gacha, AREDL, RobTop Games or Geometry Dash.</p>
 </footer>
 
-<script src="solver.js"></script>
-<script src="store.js"></script>
-<script src="values.js"></script>
-<script src="import.js"></script>
-<script src="app.js"></script>
+<script src="solver.js?v=2"></script>
+<script src="store.js?v=2"></script>
+<script src="values.js?v=2"></script>
+<script src="import.js?v=2"></script>
+<script src="app.js?v=2"></script>
 </body>
 </html>

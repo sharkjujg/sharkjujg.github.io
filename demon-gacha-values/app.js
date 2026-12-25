@@ -87,6 +87,7 @@
   }
   $('card').addEventListener('click', (e) => { if (e.target === $('card')) $('card').close(); });
 
+  const feel = (g) => { const f = Values.FEELING[g]; return f ? `${f > 0 ? '+' : '−'}${Math.round(Math.abs(f) * 100)}%` : '–'; };
   function setUpList() {
     $('gradePick').append(...[null, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10].map((g) => {
       const input = el('input', { type: 'radio', name: 'grade', className: 'sr', checked: g === grade });
@@ -97,7 +98,7 @@
     for (const id of ['q', 'tier', 'sort']) $(id).addEventListener('input', () => { shown = PAGE; drawList(); });
     $('more').onclick = () => { const at = shown; shown += PAGE; drawList(); $('list').tBodies[0].rows[at]?.querySelector('button').focus(); };
     $('odds').tBodies[0].append(...MULT.map((m, i) => el('tr', {}, el('th', { scope: 'row', textContent: i + 1 }),
-      ...[`${Math.round(PROB[i] * 100)}%`, `×${m}`, `×${gradeMult(i + 1, true)}`].map((t) => el('td', { className: 'num', textContent: t })))));
+      ...[`${Math.round(PROB[i] * 100)}%`, `×${m}`, `×${gradeMult(i + 1, true)}`, feel(i + 1)].map((t) => el('td', { className: 'num', textContent: t })))));
   }
 
   async function load() {
